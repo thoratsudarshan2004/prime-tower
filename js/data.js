@@ -10,6 +10,12 @@ export const PROJECT = Object.freeze({
   location: 'Near Podar School, Kathora Road, Amravati',
 });
 
+/** Sales contact: WhatsApp needs country code + number, no '+'. */
+export const CONTACT = Object.freeze({
+  whatsapp: '919356919179',
+  phone: '+919356919179',
+});
+
 export const FLOORS = 9;
 export const UNITS_PER_FLOOR = 4;
 

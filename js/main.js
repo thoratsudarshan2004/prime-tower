@@ -10,9 +10,10 @@ import { createGuide } from './guide.js';
 import { createPanorama } from './panorama.js';
 import { themeFor } from './themes.js';
 import { createExplore } from './explore.js';
+import { createEnquiry } from './enquiry.js';
 import {
   PROJECT, FLOORS, UNITS_PER_FLOOR, FLATS,
-  STATUS_LABELS, findFlat, flatAt, ordinal, RENDERS_360,
+  STATUS_LABELS, findFlat, flatAt, ordinal, RENDERS_360, CONTACT,
 } from './data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -624,6 +625,25 @@ $('moodBtn').addEventListener('click', (e) => {
   e.currentTarget.textContent = day ? '🌙 Night' : '☀ Day';
   e.currentTarget.setAttribute('aria-pressed', String(day));
 });
+// ---------- enquiry / site visit ----------
+/** The flat the visitor is looking at right now, if any. */
+function flatInView() {
+  if (state.mode === 'tour') return state.selected;
+  if (state.mode === 'level') return $('flatCard').hidden ? null : state.selected;
+  if (state.mode === 'building') return $('info').hidden ? null : state.selected;
+  return null;
+}
+const enquiry = createEnquiry({ getFlat: flatInView });
+for (const btn of document.querySelectorAll('[data-enquire]')) {
+  btn.addEventListener('click', () => {
+    if (state.mode === 'tour') {
+      guide.stop();
+      setGuideButton(false);
+    }
+    enquiry.open(btn.dataset.enquire);
+  });
+}
+for (const link of document.querySelectorAll('[data-call]')) link.href = `tel:${CONTACT.phone}`;
 $('availabilityToggle').addEventListener('change', (e) => building.setAvailability(e.target.checked));
 
 // ---------- loop ----------
