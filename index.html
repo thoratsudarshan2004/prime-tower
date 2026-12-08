@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prime Tower · 3D Apartment Tour</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css?v=20261208213615" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+        "./js/building.js": "./js/building.js?v=20261208213615",
+        "./js/car.js": "./js/car.js?v=20261208213615",
+        "./js/data.js": "./js/data.js?v=20261208213615",
+        "./js/decor.js": "./js/decor.js?v=20261208213615",
+        "./js/dims.js": "./js/dims.js?v=20261208213615",
+        "./js/explore.js": "./js/explore.js?v=20261208213615",
+        "./js/exploreCore.js": "./js/exploreCore.js?v=20261208213615",
+        "./js/exploreFloor.js": "./js/exploreFloor.js?v=20261208213615",
+        "./js/exploreGround.js": "./js/exploreGround.js?v=20261208213615",
+        "./js/exploreKit.js": "./js/exploreKit.js?v=20261208213615",
+        "./js/flatDoors.js": "./js/flatDoors.js?v=20261208213615",
+        "./js/flatFrame.js": "./js/flatFrame.js?v=20261208213615",
+        "./js/followCamera.js": "./js/followCamera.js?v=20261208213615",
+        "./js/furniture.js": "./js/furniture.js?v=20261208213615",
+        "./js/guide.js": "./js/guide.js?v=20261208213615",
+        "./js/interior.js": "./js/interior.js?v=20261208213615",
+        "./js/joystick.js": "./js/joystick.js?v=20261208213615",
+        "./js/kitchen.js": "./js/kitchen.js?v=20261208213615",
+        "./js/kitchenParts.js": "./js/kitchenParts.js?v=20261208213615",
+        "./js/layouts.js": "./js/layouts.js?v=20261208213615",
+        "./js/layoutsGarden.js": "./js/layoutsGarden.js?v=20261208213615",
+        "./js/layoutsRoad.js": "./js/layoutsRoad.js?v=20261208213615",
+        "./js/levelView.js": "./js/levelView.js?v=20261208213615",
+        "./js/lobbyFinish.js": "./js/lobbyFinish.js?v=20261208213615",
+        "./js/main.js": "./js/main.js?v=20261208213615",
+        "./js/materials.js": "./js/materials.js?v=20261208213615",
+        "./js/minimap.js": "./js/minimap.js?v=20261208213615",
+        "./js/neighbourhood.js": "./js/neighbourhood.js?v=20261208213615",
+        "./js/neighbourhoodTextures.js": "./js/neighbourhoodTextures.js?v=20261208213615",
+        "./js/overlays.js": "./js/overlays.js?v=20261208213615",
+        "./js/panorama.js": "./js/panorama.js?v=20261208213615",
+        "./js/parkingPlan.js": "./js/parkingPlan.js?v=20261208213615",
+        "./js/parkingProps.js": "./js/parkingProps.js?v=20261208213615",
+        "./js/playerController.js": "./js/playerController.js?v=20261208213615",
+        "./js/popDesigns.js": "./js/popDesigns.js?v=20261208213615",
+        "./js/popFixtures.js": "./js/popFixtures.js?v=20261208213615",
+        "./js/popParts.js": "./js/popParts.js?v=20261208213615",
+        "./js/props.js": "./js/props.js?v=20261208213615",
+        "./js/realCharacter.js": "./js/realCharacter.js?v=20261208213615",
+        "./js/realModels.js": "./js/realModels.js?v=20261208213615",
+        "./js/realTextures.js": "./js/realTextures.js?v=20261208213615",
+        "./js/signage.js": "./js/signage.js?v=20261208213615",
+        "./js/site.js": "./js/site.js?v=20261208213615",
+        "./js/skyMood.js": "./js/skyMood.js?v=20261208213615",
+        "./js/stiltParking.js": "./js/stiltParking.js?v=20261208213615",
+        "./js/textures.js": "./js/textures.js?v=20261208213615",
+        "./js/themes.js": "./js/themes.js?v=20261208213615",
+        "./js/themes2026.js": "./js/themes2026.js?v=20261208213615",
+        "./js/walker.js": "./js/walker.js?v=20261208213615"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <aside id="panel" aria-label="Flat selector">
+    <header>
+      <p class="eyebrow" id="projectDeveloper">Skyline Realities</p>
+      <h1><span id="projectName">Prime</span> <em id="projectNameItalic">Tower</em></h1>
+      <p class="sub" id="projectTagline"></p>
+      <p class="loc" id="projectLocation"></p>
+    </header>
+
+
+    <form id="searchForm" autocomplete="off">
+      <label for="flatInput" class="sr-only">Flat number</label>
+      <input id="flatInput" type="text" inputmode="numeric" maxlength="4" placeholder="Flat no. e.g. 501" />
+      <button type="submit">Go</button>
+    </form>
+    <p id="searchMsg" role="status" aria-live="polite"></p>
+    <button type="button" id="exploreBtn" class="secondary">🚶 Player mode · walk the whole building</button>
+
+    <div class="legend-row">
+      <label class="toggle"><input type="checkbox" id="availabilityToggle" /> Show availability on tower</label>
+    </div>
+    <div class="legend">
+      <span><i class="dot available"></i>Available</span>
+      <span><i class="dot booked"></i>Booked</span>
+      <span><i class="dot sold"></i>Sold</span>
+    </div>
+
+    <div id="flatGrid" role="grid" aria-label="Flats by floor"></div>
+
+    <section id="info" hidden>
+      <div class="info-head">
+        <h2 id="infoTitle"></h2>
+        <span id="infoStatus" class="badge"></span>
+      </div>
+      <dl>
+        <div><dt>Type</dt><dd id="infoType"></dd></div>
+        <div><dt>Area</dt><dd id="infoArea"></dd></div>
+        <div><dt>Floor</dt><dd id="infoFloor"></dd></div>
+        <div><dt>Facing</dt><dd id="infoFacing"></dd></div>
+      </dl>
+      <button id="enterBtn" class="primary">Enter flat &amp; take 3D tour →</button>
+    </section>
+
+    <p class="hint">Keys: <kbd>↑</kbd><kbd>↓</kbd> level · <kbd>←</kbd><kbd>→</kbd> flat · <kbd>Enter</kbd> open level</p>
+  </aside>
+
+  <section id="levelPicker" aria-label="Level picker">
+    <p class="eyebrow">Select a level</p>
+    <div class="level-row">
+      <h2 id="levelTitle">Level 5</h2>
+      <div class="level-steps">
+        <button type="button" id="levelUp" aria-label="Level up">▲</button>
+        <button type="button" id="levelDown" aria-label="Level down">▼</button>
+      </div>
+    </div>
+    <p id="levelSub" class="level-sub"></p>
+    <button type="button" id="openLevelBtn" class="gold">Open level →</button>
+  </section>
+  <button type="button" id="moodBtn" class="glass-btn mood-btn" aria-pressed="false">☀ Day</button>
+  <p id="levelHint" class="screen-hint">Scroll or use ↑ ↓ to move between levels · tap the floor to open it</p>
+
+  <div id="levelHud" hidden>
+    <div class="level-head">
+      <p class="eyebrow" id="levelProject"></p>
+      <h2 id="levelHudTitle"></h2>
+      <p id="levelHudSub" class="level-sub"></p>
+    </div>
+    <div id="pins" aria-label="Flats on this level"></div>
+    <button type="button" id="allLevelsBtn" class="glass-btn">← All levels</button>
+    <section id="flatCard" class="glass-card" hidden>
+      <div class="info-head"><h3 id="cardTitle"></h3><span id="cardStatus" class="badge"></span></div>
+      <p id="cardMeta" class="level-sub"></p>
+      <button type="button" id="cardEnter" class="gold">Enter flat →</button>
+    </section>
+    <p class="screen-hint">Tap a flat to see it · double-tap to walk in · <kbd>Esc</kbd> back</p>
+  </div>
+
+  <div id="tourHud" hidden>
+    <div class="tour-top">
+      <button id="exitBtn" class="glass-btn">← Level</button>
+      <div class="unit-badge"><strong id="tourFlat"></strong><span id="tourStatus" class="badge"></span></div>
+    </div>
+    <div id="roomChip" class="room-chip"><span id="tourRoom"></span><small id="roomDims"></small></div>
+    <nav id="roomNav" aria-label="Rooms"></nav>
+    <div id="roomLabels" aria-hidden="true"></div>
+    <canvas id="minimap" width="180" height="230" aria-label="Floor plan map"></canvas>
+    <div class="tour-bar" role="toolbar" aria-label="Tour options">
+      <button type="button" id="guideBtn" class="gold">▶ Walk with me</button>
+      <button type="button" class="bar-btn" id="planBtn" aria-pressed="false">⌗ Floor plan</button>
+      <button type="button" class="bar-btn" id="layoutBtn" aria-pressed="false">◈ 3D layout</button>
+      <button type="button" class="bar-btn" id="photoBtn" aria-pressed="false">◎ 360° view</button>
+      <button type="button" class="bar-btn" id="playerBtn">🚶 Player mode</button>
+    </div>
+    <p id="photoCredit" class="photo-credit" hidden></p>
+    <div class="help">
+      <kbd>↑</kbd><kbd>↓</kbd> walk · <kbd>←</kbd><kbd>→</kbd> turn · drag to look · <kbd>Esc</kbd> back
+    </div>
+    <section id="guideCard" class="glass-card guide-card" hidden>
+      <div class="guide-avatar" aria-hidden="true">M</div>
+      <div>
+        <p class="eyebrow">Your guide</p>
+        <h3>Walk with me</h3>
+        <p class="level-sub" id="guideText">I'll take you through every room of this flat.</p>
+        <button type="button" id="guideStart" class="gold">Start guided tour</button>
+        <button type="button" id="guideSkip" class="link-btn">Explore on my own</button>
+      </div>
+    </section>
+    <div id="dpad" aria-label="Walk controls">
+      <button data-key="ArrowUp" aria-label="Walk forward">▲</button>
+      <button data-key="ArrowLeft" aria-label="Turn left">◀</button>
+      <button data-key="ArrowDown" aria-label="Walk back">▼</button>
+      <button data-key="ArrowRight" aria-label="Turn right">▶</button>
+    </div>
+  </div>
+
+  <div id="exploreHud" hidden>
+    <div class="tour-top">
+      <button type="button" id="exploreExit" class="glass-btn">← Exit player mode</button>
+      <div class="unit-badge"><strong id="exploreFloor">Ground floor</strong></div>
+    </div>
+    <div class="room-chip"><span id="exploreZone"></span><small>Player mode</small></div>
+    <section id="liftPanel" class="glass-card explore-panel" hidden>
+      <p class="eyebrow">Lift · choose floor</p>
+      <div id="liftButtons" class="lift-buttons"></div>
+    </section>
+    <section id="stairPanel" class="glass-card explore-panel" hidden>
+      <p class="eyebrow">Staircase</p>
+      <div class="stair-buttons">
+        <button type="button" id="stairUp" class="gold">▲ Go up</button>
+        <button type="button" id="stairDown" class="glass-btn">▼ Go down</button>
+      </div>
+    </section>
+    <div class="help">
+      <kbd>W</kbd><kbd>↑</kbd> walk · <kbd>S</kbd> back · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>Shift</kbd> run · <kbd>F</kbd> door · drag to look · wheel zoom · <kbd>Esc</kbd> exit
+    </div>
+    <button type="button" id="doorPrompt" class="door-prompt" hidden><kbd>F</kbd><span id="doorPromptText"></span></button>
+    <div id="exploreStick" class="stick" role="application" aria-label="Move: drag the knob"><span></span></div>
+    <button type="button" id="exploreRun" class="run-btn" aria-label="Hold to run">RUN</button>
+  </div>
+
+  <div id="loader" hidden role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="ring"><span id="loaderPct">0%</span></div>
+      <strong>Preparing your scene</strong>
+      <small>Furnishing rooms and switching on the lights…</small>
+    </div>
+  </div>
+
+
+  <div id="tooltip" hidden></div>
+  <div id="fade"></div>
+
+  <script type="module" src="js/main.js?v=20261208213615"></script>
+</body>
+</html>
